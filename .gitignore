@@ -1,0 +1,23 @@
+# Build .NET
+bin/
+obj/
+*.user
+publish/
+
+# Visual Studio
+.vs/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Variables de entorno (incluye el .env.local que genera dev.ps1)
+.env
+.env.*
+!.env.example
+
+# Configuración local con cadena de conexión
+appsettings.Development.json
+
+# Logs
+*.log

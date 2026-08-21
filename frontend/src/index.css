@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+ * SIGEC fuerza SIEMPRE el tema claro — no debe variar según el modo
+ * claro/oscuro del sistema operativo o navegador de quien lo ejecute.
+ * Por defecto, Tailwind v4 activa la variante `dark:` con la media query
+ * `prefers-color-scheme: dark`, así que en una máquina con modo oscuro del
+ * SO activado la app cambiaba de paleta sola (varios componentes, ej.
+ * Badge.tsx, ya traían clases `dark:` de una plantilla base). Esta línea
+ * redefine cuándo se activa esa variante: en vez de reaccionar al SO, solo
+ * lo haría si el elemento tuviera la clase `.dark-forzado-manualmente`, que
+ * nunca se aplica en ningún lugar del código. Efecto neto: las clases
+ * `dark:` existentes quedan inertes y la app se ve igual sin importar el
+ * tema del sistema. Si en el futuro se quiere ofrecer modo oscuro como
+ * opción real, cambiar el selector de abajo por `.dark` y alternarla desde
+ * un toggle de usuario (ver memoria del proyecto).
+ */
+@custom-variant dark (&:where(.dark-forzado-manualmente));
+
+/*
+ * Paleta bancaria de SIGEC: navy/gris como base sobria del sistema.
+ * Los colores de acento (verde/ámbar/rojo, ver components/ui/Badge.tsx) están
+ * reservados EXCLUSIVAMENTE para indicadores de banda de riesgo y estado
+ * — no usarlos en botones, links ni elementos de navegación.
+ */
+@theme {
+  --color-navy-950: #0b1521;
+  --color-navy-900: #0f1e2e;
+  --color-navy-800: #16293d;
+  --color-navy-700: #1e3a52;
+  --color-navy-600: #29506e;
+  --color-navy-500: #3a6b8f;
+  --color-navy-400: #5c8aab;
+  --color-navy-100: #dde6ed;
+  --color-navy-50: #f2f5f8;
+}

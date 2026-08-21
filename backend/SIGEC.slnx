@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SIGEC.API/SIGEC.API.csproj" />
+  <Project Path="SIGEC.Domain/SIGEC.Domain.csproj" />
+  <Project Path="SIGEC.Infrastructure/SIGEC.Infrastructure.csproj" />
+  <Project Path="SIGEC.Tests/SIGEC.Tests.csproj" />
+</Solution>
